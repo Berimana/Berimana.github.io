@@ -1,0 +1,8 @@
+{
+  "updated_at": null,
+  "note": "Placeholder. The GitHub Action rewrites this file with your real repositories on every deploy and once a day.",
+  "repos": [
+    { "name": "LUMI", "description": "", "html_url": "https://github.com/Berimana/LUMI", "homepage": "", "language": "Jupyter Notebook", "topics": [], "stargazers_count": 0, "fork": false, "pushed_at": null, "created_at": null, "languages": {} },
+    { "name": "Images-treatment", "description": "Basic image transformations and treatments.", "html_url": "https://github.com/Berimana/Images-treatment", "homepage": "", "language": "Jupyter Notebook", "topics": [], "stargazers_count": 0, "fork": false, "pushed_at": null, "created_at": null, "languages": {} }
+  ]
+}

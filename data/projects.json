@@ -1,0 +1,151 @@
+{
+  "_help": "GitHub repos appear automatically. Use 'overrides' (keyed by the exact repo name) only to add a better title, description, tags, a demo link, or to feature/hide a repo. Use 'manual' for projects that are not on GitHub. Descriptions can be a plain string or {\"en\": \"...\", \"fr\": \"...\"}.",
+  "manual": [
+    {
+      "id": "we-fr-ex",
+      "title": "We-Fr-Ex Platform",
+      "description": {
+        "en": "My own social media platform: requirements analysis, development, testing and deployment of the web app and its database. Live on Vercel.",
+        "fr": "Ma propre plateforme sociale : analyse des besoins, développement, tests et déploiement de l'application web et de sa base de données. En ligne sur Vercel."
+      },
+      "details": {
+        "en": "Founded and led since 2021. Stack used across We-Fr-Ex projects: Java, PHP, JavaScript and MySQL.",
+        "fr": "Fondée et dirigée depuis 2021. Technologies utilisées sur les projets We-Fr-Ex : Java, PHP, JavaScript et MySQL."
+      },
+      "tags": [
+        "Web",
+        "JavaScript",
+        "PHP",
+        "MySQL",
+        "Vercel"
+      ],
+      "demo": "https://we-fr-ex.vercel.app/",
+      "url": "",
+      "featured": true,
+      "category": "Web",
+      "updated": "2026-12-01"
+    }
+  ],
+  "overrides": {
+    "Safety-Checker---English-version": {
+      "title": "Safety Checker",
+      "featured": true,
+      "category": "Security",
+      "description": {
+        "en": "Scan any file (images, PDFs and more) from a right-click before opening it, to catch the malicious bait files most cyber attacks rely on. Built for non-technical users.",
+        "fr": "Analysez n'importe quel fichier (images, PDF, etc.) d'un clic droit avant de l'ouvrir, pour repérer les fichiers piégés utilisés dans la plupart des cyberattaques. Pensé pour les non-techniciens."
+      },
+      "tags": [
+        "Python",
+        "Cybersecurity",
+        "Malware detection"
+      ]
+    },
+    "Safety-Checker---French-Version": {
+      "title": "Safety Checker (version française)",
+      "category": "Security",
+      "description": {
+        "en": "French-language edition of Safety Checker: right-click file scanning for everyday users.",
+        "fr": "Édition française de Safety Checker : analyse de fichiers par clic droit pour tous."
+      },
+      "tags": [
+        "Python",
+        "Cybersecurity",
+        "FR"
+      ]
+    },
+    "LUMI": {
+      "title": "LUMI Lexical Analyzer",
+      "featured": true,
+      "category": "Compilers",
+      "description": {
+        "en": "Lexical analyzer for LUMI, a small programming language, written with Flex.",
+        "fr": "Analyseur lexical pour LUMI, un petit langage de programmation, écrit avec Flex."
+      },
+      "tags": [
+        "Flex",
+        "Lexer",
+        "Compilers"
+      ]
+    },
+    "SportSight": {
+      "title": "SportSight",
+      "featured": true,
+      "description": {
+        "en": "Sports results prediction tool for coaches, analysts and fans.",
+        "fr": "Outil de prédiction de résultats sportifs pour entraîneurs, analystes et passionnés."
+      },
+      "tags": [
+        "Python",
+        "Prediction",
+        "Sports"
+      ]
+    },
+    "Statistiques-sportives": {
+      "title": "Sports Statistics Tracker",
+      "description": {
+        "en": "Program that tracks sports statistics, built with object-oriented C++.",
+        "fr": "Programme de suivi de statistiques sportives, en C++ orienté objet."
+      }
+    },
+    "GAME-Naval-Fleet-Battle": {
+      "title": "Naval Fleet Battle (game)",
+      "description": {
+        "en": "Strategy game: build your fleet and fight other countries for control of the seas.",
+        "fr": "Jeu de stratégie : construisez votre flotte et affrontez d'autres pays pour le contrôle des mers."
+      }
+    },
+    "GAME-Trafic-Dodge": {
+      "title": "Trafic Dodge (iOS game)",
+      "description": {
+        "en": "Driving game for iOS where the player dodges other cars; trains reflexes and focus.",
+        "fr": "Jeu de conduite iOS où il faut éviter les autres voitures ; entraîne réflexes et concentration."
+      }
+    },
+    "Calendar-for-IOS": {
+      "title": "Calendar for iOS",
+      "description": {
+        "en": "A fun iOS calendar that lets you keep notes.",
+        "fr": "Un calendrier iOS ludique pour prendre des notes."
+      }
+    },
+    "Calculator": {
+      "title": "Calculator (iOS)",
+      "description": {
+        "en": "A classic calculator built with Swift for iPhone and iPad.",
+        "fr": "Une calculatrice classique en Swift pour iPhone et iPad."
+      }
+    },
+    "Images-treatment": {
+      "title": "Image Treatment",
+      "category": "Python",
+      "description": {
+        "en": "Basic image transformations and treatments, showing the science behind photo-editing tools such as masking in Adobe Lightroom.",
+        "fr": "Transformations et traitements d'images de base : la science derrière les outils de retouche, comme le masquage dans Adobe Lightroom."
+      }
+    }
+  },
+  "_override_example": {
+    "My-New-Repo": {
+      "title": "Nice display name",
+      "description": {
+        "en": "One-line English pitch.",
+        "fr": "Pitch en français."
+      },
+      "details": {
+        "en": "Longer text shown when the card is opened.",
+        "fr": "Texte plus long affiché à l'ouverture."
+      },
+      "tags": [
+        "Python",
+        "Security",
+        "Nmap"
+      ],
+      "demo": "https://example.com",
+      "featured": true,
+      "category": "Security",
+      "hidden": false
+    }
+  },
+  "hide": []
+}
