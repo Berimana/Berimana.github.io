@@ -1,1 +1,73 @@
 
+name: Sync GitHub projects & deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch public repositories (with languages)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, datetime
+          user, token = os.environ["GH_USER"], os.environ["GH_TOKEN"]
+          def get(url):
+              req = urllib.request.Request(url, headers={
+                  "Authorization": f"Bearer {token}",
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "portfolio-sync"})
+              with urllib.request.urlopen(req) as r:
+                  return json.load(r)
+          repos, page = [], 1
+          while True:
+              batch = get(f"https://api.github.com/users/{user}/repos?per_page=100&page={page}&sort=pushed")
+              if not batch: break
+              repos += batch; page += 1
+          keep = ["name","description","html_url","homepage","language","topics","stargazers_count",
+                  "forks_count","fork","archived","pushed_at","created_at","updated_at"]
+          out = []
+          for r in repos:
+              item = {k: r.get(k) for k in keep}
+              try: item["languages"] = get(r["languages_url"])
+              except Exception: item["languages"] = {}
+              out.append(item)
+          data = {"updated_at": datetime.datetime.utcnow().isoformat() + "Z", "repos": out}
+          with open("data/repos.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+          print(f"Synced {len(out)} repositories")
+          PY
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
