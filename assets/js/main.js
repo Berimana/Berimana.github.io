@@ -48,14 +48,14 @@ const I18N = {
   fr: {
     "nav.about": "À propos", "nav.skills": "Compétences", "nav.experience": "Parcours",
     "nav.projects": "Projets", "nav.labs": "Labs cyber", "nav.contact": "Contact",
-    "hero.status": "Actuellement · Licence Informatique · Université Lumière Lyon 2",
-    "hero.bio": "Développeur logiciel et web depuis 2021 et diplômé en informatique, je conçois, teste et déploie des applications web et des bases de données. Membre actif de Hack The Box et TryHackMe, je serai bientôt ingénieur en cybersécurité. J'apporte une approche méthodique et orientée sécurité à chaque système.",
+    "hero.status": "Actuellement · Licence en informatique · Université Lumière Lyon 2",
+    "hero.bio": "Développeur logiciel et web depuis 2021 et diplômé en informatique, je conçois, teste et déploie des applications web et des bases de données — membre actif de Hack The Box et TryHackMe, bientôt ingénieur en cybersécurité. J'apporte une approche méthodique, axée sur la sécurité, à chaque système sur lequel je travaille.",
     "hero.cv": "Télécharger le CV", "hero.contact": "Me contacter", "hero.projects": "Voir les projets",
     "hero.stat1": "Ans de développement web", "hero.stat2": "Dépôts GitHub publics", "hero.stat3": "Labs de sécurité offensive",
     "about.title": "Qui suis-je ?",
-    "about.p1": "Étudiant en Licence Informatique à l'Université Lumière Lyon 2, après l'Université de Caen Normandie et la Cyprus International University. Fondateur et propriétaire de We-Fr-Ex, j'ai conçu, développé, testé, sécurisé et déployé les applications web de la plateforme, bientôt disponible en application sur l'App Store d'Apple et Google Play.",
-    "about.p2": "Mon objectif : <strong>devenir ingénieur en cybersécurité</strong>. Compétences avancées en administration Linux, analyse réseau (Nmap, Wireshark) et sécurité applicative (OWASP ZAP, GitLeaks) ; je pratique la sécurité offensive sur Hack The Box, TryHackMe et d'autres plateformes. Je rédige mes rapports techniques en LaTeX.",
-    "about.p3": "Multilingue : locuteur natif du français, de l'anglais et du kinyarwanda, débutant en espagnol et en allemand, et curieux d'apprendre d'autres langues. Ancien conseiller en admissions universitaires et entraîneur adjoint de basket, je sais expliquer la technique aux non-spécialistes (et inversement) et j'aime travailler en équipe.",
+    "about.p1": "Je suis titulaire d'une licence en informatique de l'Université Lumière Lyon 2, après des études à l'Université de Caen Normandie et à la Cyprus International University. En tant que fondateur et propriétaire de We-Fr-Ex, j'ai conçu, développé, testé, sécurisé et déployé les applications web de la plateforme, qui sera bientôt disponible en application sur l'App Store d'Apple et sur Google Play.",
+    "about.p2": "Mon objectif est de <strong>devenir ingénieur en cybersécurité</strong>. J'ai des compétences avancées en administration Linux, en analyse réseau (Nmap, Wireshark) et en sécurité applicative (OWASP ZAP, GitLeaks), et je pratique la sécurité offensive sur Hack The Box, TryHackMe et d'autres plateformes. Je rédige des rapports techniques professionnels en LaTeX.",
+    "about.p3": "Multilingue : locuteur natif du français, de l'anglais et du kinyarwanda, débutant en espagnol et en allemand, et désireux d'apprendre d'autres langues. En tant qu'ancien conseiller en admissions universitaires et entraîneur adjoint de basket-ball, je sais expliquer clairement des sujets techniques à des non-spécialistes (et inversement), et j'aime travailler en équipe.",
     "skills.title": "Ce que j'apporte à votre équipe",
     "exp.title": "Expérience et formation", "exp.work": "// expérience", "exp.edu": "// formation",
     "proj.title": "Projets",
@@ -156,6 +156,10 @@ function renderStatic() {
   document.documentElement.lang = LANG;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = t(el.dataset.i18n); });
   $("#langToggle").textContent = LANG === "en" ? "FR" : "EN";
+  // "Download CV" button: French CV on the French page, English CV otherwise
+  document.querySelectorAll('a[href*="assets/cv/"]').forEach(el => {
+    el.setAttribute("href", LANG === "fr" ? "assets/cv/CV_Alain_David_Berimana_FR.pdf" : "assets/cv/CV_Alain_David_Berimana.pdf");
+  });
 
   $("#skillCards").innerHTML = SKILLS.map(s => {
     const [title, body] = s[LANG];
@@ -191,7 +195,7 @@ function renderTerminal() {
   const gh = `https://github.com/${CONFIG.githubUser}`;
   $("#terminal").innerHTML =
 `<span class="p">berimana@portfolio:~$</span> whoami
-Alain David Berimana — ${LANG === "fr" ? "Licence Informatique · futur ingénieur cybersécurité" : "Computer Science bachelor · aspiring cybersecurity engineer"}
+Alain David Berimana — ${LANG === "fr" ? "Licence en informatique · futur ingénieur en cybersécurité" : "Computer Science bachelor · aspiring cybersecurity engineer"}
 
 <span class="p">berimana@portfolio:~$</span> cat contact.json
 {
