@@ -9,8 +9,8 @@
 const CONFIG = {
   githubUser: "Berimana",
   // Paste your public profile links here when you want them shown on the site.
-  hackTheBoxProfile: "",   // e.g. "https://app.hackthebox.com/profile/123456"
-  tryHackMeProfile: "",    // e.g. "https://tryhackme.com/p/Berimana"
+  hackTheBoxProfile: "https://profile.hackthebox.com/",
+  tryHackMeProfile: "https://tryhackme.com/p/berimana.david",
   email: "adberimana@protonmail.com",
   linkedin: "https://www.linkedin.com/in/alain-david-berimana-a10447284/",
   location: "Lyon, France",
