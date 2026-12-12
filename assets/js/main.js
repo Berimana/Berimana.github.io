@@ -9,8 +9,8 @@
 const CONFIG = {
   githubUser: "Berimana",
   // Paste your public profile links here when you want them shown on the site.
-  hackTheBoxProfile: "https://profile.hackthebox.com/",
-  tryHackMeProfile: "https://tryhackme.com/room/offensivesecurityintro",
+  hackTheBoxProfile: "",   // e.g. "https://app.hackthebox.com/profile/123456"
+  tryHackMeProfile: "",    // e.g. "https://tryhackme.com/p/Berimana"
   email: "adberimana@protonmail.com",
   linkedin: "https://www.linkedin.com/in/alain-david-berimana-a10447284/",
   location: "Lyon, France",
@@ -49,13 +49,13 @@ const I18N = {
     "nav.about": "À propos", "nav.skills": "Compétences", "nav.experience": "Parcours",
     "nav.projects": "Projets", "nav.labs": "Labs cyber", "nav.contact": "Contact",
     "hero.status": "Actuellement · Licence Informatique · Université Lumière Lyon 2",
-    "hero.bio": "Développeur logiciel et web depuis 2021 et étudiant en Licence Informatique, je conçois, teste et déploie des applications web et des bases de données — et je m'entraîne chaque semaine sur Hack The Box et TryHackMe pour devenir ingénieur en cybersécurité. J'apporte une approche méthodique et orientée sécurité à chaque système.",
+    "hero.bio": "Développeur logiciel et web depuis 2021 et diplômé en informatique, je conçois, teste et déploie des applications web et des bases de données. Membre actif de Hack The Box et TryHackMe, je serai bientôt ingénieur en cybersécurité. J'apporte une approche méthodique et orientée sécurité à chaque système.",
     "hero.cv": "Télécharger le CV", "hero.contact": "Me contacter", "hero.projects": "Voir les projets",
     "hero.stat1": "Ans de développement web", "hero.stat2": "Dépôts GitHub publics", "hero.stat3": "Labs de sécurité offensive",
     "about.title": "Qui suis-je ?",
-    "about.p1": "Étudiant en Licence Informatique à l'Université Lumière Lyon 2, après l'Université de Caen Normandie et la Cyprus International University. Depuis 2021, je dirige We-Fr-Ex : analyse des besoins, développement, tests et déploiement d'applications web et de bases de données.",
-    "about.p2": "Mon objectif est clair : <strong>devenir ingénieur en cybersécurité</strong>. Je pratique l'administration Linux, l'analyse réseau (Nmap, Wireshark), la sécurité applicative (OWASP ZAP, GitLeaks) et les labs de sécurité offensive sur Hack The Box et TryHackMe. Je rédige mes rapports techniques en LaTeX.",
-    "about.p3": "Trilingue (français, anglais, kinyarwanda), ancien conseiller en admissions universitaires et entraîneur adjoint de basket : je sais expliquer la technique à des non-spécialistes et je travaille bien en équipe.",
+    "about.p1": "Étudiant en Licence Informatique à l'Université Lumière Lyon 2, après l'Université de Caen Normandie et la Cyprus International University. Fondateur et propriétaire de We-Fr-Ex, j'ai conçu, développé, testé, sécurisé et déployé les applications web de la plateforme, bientôt disponible en application sur l'App Store d'Apple et Google Play.",
+    "about.p2": "Mon objectif : <strong>devenir ingénieur en cybersécurité</strong>. Compétences avancées en administration Linux, analyse réseau (Nmap, Wireshark) et sécurité applicative (OWASP ZAP, GitLeaks) ; je pratique la sécurité offensive sur Hack The Box, TryHackMe et d'autres plateformes. Je rédige mes rapports techniques en LaTeX.",
+    "about.p3": "Multilingue : locuteur natif du français, de l'anglais et du kinyarwanda, débutant en espagnol et en allemand, et curieux d'apprendre d'autres langues. Ancien conseiller en admissions universitaires et entraîneur adjoint de basket, je sais expliquer la technique aux non-spécialistes (et inversement) et j'aime travailler en équipe.",
     "skills.title": "Ce que j'apporte à votre équipe",
     "exp.title": "Expérience et formation", "exp.work": "// expérience", "exp.edu": "// formation",
     "proj.title": "Projets",
@@ -143,7 +143,10 @@ if (!I18N[LANG]) LANG = "en";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const t = (k) => I18N[LANG][k] ?? I18N.en[k] ?? k;
+// English text is read from index.html, so you can edit it there directly.
+// French text lives in I18N.fr below.
+const HTML_EN = {};
+const t = (k) => (LANG === "en" && HTML_EN[k] !== undefined) ? HTML_EN[k] : (I18N[LANG][k] ?? I18N.en[k] ?? k);
 const pick = (v) => (v && typeof v === "object" && !Array.isArray(v)) ? (v[LANG] || v.en || "") : (v || "");
 const pretty = (name) => name.replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
 const fmtDate = (d) => new Date(d).toLocaleDateString(LANG === "fr" ? "fr-FR" : "en-GB", { month: "short", year: "numeric" });
@@ -358,6 +361,7 @@ async function loadProjects() {
 
 /* ---------- 7. INIT ---------- */
 function init() {
+  document.querySelectorAll("[data-i18n]").forEach(el => { if (!(el.dataset.i18n in HTML_EN)) HTML_EN[el.dataset.i18n] = el.innerHTML.trim(); });
   $("#year").textContent = new Date().getFullYear();
   renderTicker(); renderStatic(); startTyping(); loadProjects();
 
